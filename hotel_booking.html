@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NightSky Hotel Booking</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #121212;
+      --surface-2: #1e1e1e;
+      --text: #f5f5f5;
+      --muted: #a5a5a5;
+      --accent: #ffb703;
+      --shadow: rgba(0, 0, 0, 0.55);
+
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, rgba(255, 183, 3, 0.12), transparent 30%),
+                  linear-gradient(180deg, #080808 0%, #050505 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 2rem 1.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(255, 183, 3, 0.4);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 3vw, 4rem);
+      line-height: 1.05;
+    }
+
+    p.lead {
+      margin: 1rem 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .hotel-card, .review-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      box-shadow: 0 18px 60px var(--shadow);
+      overflow: hidden;
+    }
+
+    .hotel-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hotel-content {
+      padding: 1.4rem;
+    }
+
+    .hotel-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hotel-title {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .hotel-desc {
+      margin: 0.85rem 0 1.4rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .room-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .room-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .room-row strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.98rem;
+    }
+
+    .room-row span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price {
+      font-size: 1rem;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    .booking-panel {
+      padding: 1.8rem;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(12px);
+    }
+
+    .booking-panel h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .form-row label {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    .form-row input,
+    .form-row select {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      background: #121212;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .summary {
+      margin-top: 1.4rem;
+      padding: 1.3rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .summary p {
+      margin: 0.6rem 0;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text);
+    }
+
+    .summary p span:last-child {
+      color: var(--accent);
+    }
+
+    .buy-btn {
+      width: 100%;
+      margin-top: 1.4rem;
+      padding: 1rem 1.1rem;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffb703, #f7931e);
+      color: #111;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .reviews-section {
+      margin: 2rem auto 3rem;
+      max-width: 1180px;
+      padding: 0 1.5rem;
+    }
+
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .reviews-header h2 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .rating-pill {
+      padding: 0.8rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255,183,3,0.12);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .review-card {
+      padding: 1.4rem;
+    }
+
+    .review-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .review-card .stars {
+      display: inline-flex;
+      gap: 0.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .star {
+      color: #ffb703;
+      font-size: 1rem;
+    }
+
+    .review-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    @media (min-width: 900px) {
+      .hotel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .room-row {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .price {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <div style="font-size:0.85rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase;">NightSky Hotels</div>
+      </div>
+    </div>
+    <h1>Discover luxury stays in a bold black-themed hotel booking experience.</h1>
+    <p class="lead">Browse premium hotel destinations, compare room types and prices per day, and read guest reviews before booking your next escape.</p>
+  </header>
+
+  <main class="grid hotel-grid" style="max-width: 1180px; margin: 0 auto; padding: 0 1.5rem;">
+    <article class="hotel-card">
+      <img src="https://images.unsplash.com/photo-1542317854-4780c4bf6bbb?auto=format&fit=crop&w=1000&q=80" alt="Skyline Suite Hotel">
+      <div class="hotel-content">
+        <div class="hotel-label">Skyline Suite</div>
+        <h2 class="hotel-title">Mountain View Retreat</h2>
+        <p class="hotel-desc">A sophisticated city-edge hotel with spacious rooms, panoramic mountain views, and a heated rooftop pool.</p>
+        <div class="room-list">
+          <div class="room-row">
+            <div>
+              <strong>Deluxe King Room</strong>
+              <span>1 King bed, city view, breakfast included</span>
+            </div>
+            <div class="price">$165 per day</div>
+          </div>
+          <div class="room-row">
+            <div>
+              <strong>Executive Twin Room</strong>
+              <span>2 Queen beds, lounge access</span>
+            </div>
+            <div class="price">$198 per day</div>
+          </div>
+          <div class="room-row">
+            <div>
+              <strong>Studio Suite</strong>
+              <span>Private balcony, kitchenette, spa amenities</span>
+            </div>
+            <div class="price">$235 per day</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="hotel-card">
+      <img src="https://images.unsplash.com/photo-1501117716987-c8e03c28da94?auto=format&fit=crop&w=1000&q=80" alt="Oceanfront Luxury Hotel">
+      <div class="hotel-content">
+        <div class="hotel-label">Oceanfront Escape</div>
+        <h2 class="hotel-title">Midnight Beach Resort</h2>
+        <p class="hotel-desc">Experience dramatic ocean views, modern design, and an immersive nightlife atmosphere right on the shore.</p>
+        <div class="room-list">
+          <div class="room-row">
+            <div>
+              <strong>Premier Ocean View</strong>
+              <span>King bed, balcony, sunset views</span>
+            </div>
+            <div class="price">$192 per day</div>
+          </div>
+          <div class="room-row">
+            <div>
+              <strong>Luxury Family Suite</strong>
+              <span>Two bedrooms, living area, private terrace</span>
+            </div>
+            <div class="price">$278 per day</div>
+          </div>
+          <div class="room-row">
+            <div>
+              <strong>VIP Penthouse</strong>
+              <span>Private rooftop lounge, champagne welcome</span>
+            </div>
+            <div class="price">$420 per day</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="hotel-card">
+      <img src="https://images.unsplash.com/photo-1501117716987-c8e03c28da94?auto=format&fit=crop&w=1000&q=80" alt="Forest Boutique Hotel">
+      <div class="hotel-content">
+        <div class="hotel-label">Forest Glow</div>
+        <h2 class="hotel-title">Hidden Canyon Lodge</h2>
+        <p class="hotel-desc">A boutique stay for nature lovers, with warm interiors, private fire pits, and early-morning hiking access.</p>
+        <div class="room-list">
+          <div class="room-row">
+            <div>
+              <strong>Cozy Cabin</strong>
+              <span>Queen bed, fireplace, forest soundscape</span>
+            </div>
+            <div class="price">$142 per day</div>
+          </div>
+          <div class="room-row">
+            <div>
+              <strong>Family Lodge</strong>
+              <span>Two beds, lounge area, trail views</span>
+            </div>
+            <div class="price">$205 per day</div>
+          </div>
+          <div class="room-row">
+            <div>
+              <strong>Romantic Hideaway</strong>
+              <span>Private deck, plunge pool, candlelit dinner</span>
+            </div>
+            <div class="price">$270 per day</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="booking-panel">
+      <h2>Quick Booking Calculator</h2>
+      <div class="form-row">
+        <div>
+          <label for="hotel">Choose hotel</label>
+          <select id="hotel">
+            <option value="Skyline Suite">Mountain View Retreat</option>
+            <option value="Oceanfront Escape">Midnight Beach Resort</option>
+            <option value="Forest Glow">Hidden Canyon Lodge</option>
+          </select>
+        </div>
+        <div>
+          <label for="room">Room type</label>
+          <select id="room">
+            <option value="165">Deluxe King Room</option>
+            <option value="198">Executive Twin Room</option>
+            <option value="235">Studio Suite</option>
+            <option value="192">Premier Ocean View</option>
+            <option value="278">Luxury Family Suite</option>
+            <option value="420">VIP Penthouse</option>
+            <option value="142">Cozy Cabin</option>
+            <option value="205">Family Lodge</option>
+            <option value="270">Romantic Hideaway</option>
+          </select>
+        </div>
+        <div>
+          <label for="days">Number of days</label>
+          <input type="number" id="days" min="1" value="2">
+        </div>
+      </div>
+      <div class="summary">
+        <p><span>Daily rate</span><span id="dailyRate">$165</span></p>
+        <p><span>Stay length</span><span id="stayLength">2 nights</span></p>
+        <p><strong>Total price</strong><strong id="totalPrice">$330</strong></p>
+      </div>
+      <button class="buy-btn" onclick="updatePrice()">Calculate Price</button>
+    </article>
+  </main>
+
+  <section class="reviews-section">
+    <div class="reviews-header">
+      <h2>Guest Reviews</h2>
+      <div class="rating-pill">Average rating 4.8/5</div>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem;">
+      <article class="review-card">
+        <h3>Excellent stay at Mountain View</h3>
+        <div class="stars">★★★★☆</div>
+        <p>"The room was modern and comfortable, and breakfast had so many options. Great value for the view and service."</p>
+      </article>
+      <article class="review-card">
+        <h3>Beautiful seaside escape</h3>
+        <div class="stars">★★★★★</div>
+        <p>"Oceanfront resort exceeded expectations. The penthouse was incredible, and the staff made our anniversary special."</p>
+      </article>
+      <article class="review-card">
+        <h3>Quiet lodge with perfect nature access</h3>
+        <div class="stars">★★★★☆</div>
+        <p>"Cozy cabin felt like a private retreat. The hiking trails were right outside and the fireplace created a lovely atmosphere."</p>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    const dailyRateEl = document.getElementById('dailyRate');
+    const stayLengthEl = document.getElementById('stayLength');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const roomSelect = document.getElementById('room');
+    const daysInput = document.getElementById('days');
+
+    function updatePrice() {
+      const rate = Number(roomSelect.value);
+      const days = Math.max(1, Number(daysInput.value));
+      const total = rate * days;
+      dailyRateEl.textContent = `$${rate}`;
+      stayLengthEl.textContent = `${days} night${days === 1 ? '' : 's'}`;
+      totalPriceEl.textContent = `$${total}`;
+    }
+
+    roomSelect.addEventListener('change', updatePrice);
+    daysInput.addEventListener('input', updatePrice);
+    updatePrice();
+  </script>
+</body>
+</html>
